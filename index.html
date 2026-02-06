@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SҮSТЕМ ЕRRОR?</title>
+    <style>
+        body {
+            background-color: #000;
+            color: #ff4d6d;
+            font-family: 'Courier New', Courier, monospace;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+        }
+
+        #terminal {
+            width: 80%;
+            max-width: 600px;
+        }
+
+        .error-text {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            display: none;
+        }
+
+        .glitch {
+            font-size: 3rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            position: relative;
+            text-shadow: 0.05em 0 0 rgba(255, 0, 0, 0.75),
+                -0.025em -0.05em 0 rgba(0, 255, 0, 0.75),
+                0.025em 0.05em 0 rgba(0, 0, 255, 0.75);
+            animation: glitch 500ms infinite;
+        }
+
+        @keyframes glitch {
+            0% { text-shadow: 0.05em 0 0 rgba(255,0,0,.75); }
+            50% { text-shadow: -0.05em -0.025em 0 rgba(0,255,0,.75); }
+            100% { text-shadow: 0.025em 0.05em 0 rgba(0,0,255,.75); }
+        }
+
+        #final-stage {
+            display: none;
+            background: #fff;
+            color: #333;
+            padding: 40px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 0 50px rgba(255, 77, 109, 0.5);
+            animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        @keyframes popIn {
+            from { transform: scale(0); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        button {
+            background: #ff4d6d;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+            margin-top: 20px;
+        }
+
+        .heart-particle {
+            position: fixed;
+            pointer-events: none;
+            z-index: 999;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="terminal">
+        <div id="line1" class="error-text">> CRITICAL_ERROR: Unauthorized access...</div>
+        <div id="line2" class="error-text">> Locating person: TSOLMON...</div>
+        <div id="line3" class="error-text">> Status: HEART_BROKEN...</div>
+        <div id="line4" class="error-text">> Initiating apology sequence...</div>
+        <div id="glitch-text" class="glitch" style="display: none;">I'M SORRY</div>
+    </div>
+
+    <div id="final-stage">
+        <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExbnNybGdkOW53NnYxZWV0YXlzcXhqZmV5dGN6cnFqaHh0YnVmMDJqaSZlcD12MV9naWZzX3NlYXJjaCZjdD1n/H2u46cKU3VaXht6Iv9/giphy.gif">
+        <h1 style="color: #ff4d6d;">Цолмон минь... ❤️</h1>
+        <p>Намайг үнэхээр уучлаарай. 
+Би хайрт ЧАМАЙГАА (хэхэ таныг) цочоож, 
+гомдоохыг хүсээгүй юм шүү.</p>
+        <p><b>Миний сэтгэлтэй эгч бол 
+буурай минь буюу та шүү дээ.</b></p>
+        <p>Одоо муудалцалгүй хөөрхөн бие 
+биенээ анхаараад эвлэрэх үү?</p>
+        <button onclick="surprisingEnd()">Тэгье, эвлэрцгээе 🥰</button>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+    <script>
+        // Дараалсан текстийн эффект
+        async function startSequence() {
+            for (let i = 1; i <= 4; i++) {
+                document.getElementById('line' + i).style.display = 'block';
+                await new Promise(r => setTimeout(r, 1000));
+            }
+            document.getElementById('glitch-text').style.display = 'block';
+            await new Promise(r => setTimeout(r, 2000));
+            
+            // Бүх системийг устгаад сүүлчийн шат руу шилжих
+            document.getElementById('terminal').style.display = 'none';
+            document.body.style.backgroundColor = '#fff0f3';
+            document.getElementById('final-stage').style.display = 'block';
+        }
+
+        startSequence();
+
+        function surprisingEnd() {
+            confetti({
+                particleCount: 200,
+                spread: 100,
+                origin: { y: 0.6 },
+                colors: ['#ff4d6d', '#ffffff', '#ffccd5']
+            });
+            
+            // Дэлгэц дүүрэн зүрхнүүд
+            setInterval(() => {
+                const heart = document.createElement('div');
+                heart.innerHTML = '❤️';
+                heart.className = 'heart-particle';
+                heart.style.left = Math.random() * 100 + 'vw';
+                heart.style.top = Math.random() * 100 + 'vh';
+                heart.style.fontSize = Math.random() * 30 + 10 + 'px';
+                document.body.appendChild(heart);
+                setTimeout(() => heart.remove(), 2000);
+            }, 50);
+
+            document.querySelector('button').innerHTML = "Танд хайртай! ❤️";
+        }
+    </script>
+</body>
+</html>
